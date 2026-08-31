@@ -253,12 +253,18 @@ void Shift()
       {
 	float dx = ini.is_value_empty( 0 ) ? 0.0f : ini.get_value_float( 0 );
 	float dy = ini.is_value_empty( 1 ) ? 0.0f : ini.get_value_float( 1 );
+	bool hasdxlimit = !ini.is_value_empty( 2 );
+	float dxlimit = hasdxlimit ? ini.get_value_float( 2 ) : 0.0f;
 	if (ini.is_value( "Horizontal" ))
 	{
 	  if (dx == 0)
 	  {
 	    // 0.3825 just happens to be the constant found from 16:9 & 16:10.
 	    dx = ((float)WIDTH / HEIGHT - 4.0f / 3) * 0.3825f;
+	    if (hasdxlimit)
+	    {
+	      dx = min(dx, dxlimit);
+	    }
 	  }
 	  Shift( true, dx );
 	}
